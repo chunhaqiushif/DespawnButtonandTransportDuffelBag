@@ -1,12 +1,12 @@
 ﻿using Barotrauma;
-using Barotrauma.Plugins;
 
-namespace ExampleMod;
+namespace DespawnButtonTransportDuffelBag;
 
 public partial class Plugin
 {
+    /// <summary>服务端专用初始化（当前无需处理）。</summary>
     public partial void InitProjectSpecific()
     {
-        
+
     }
 }

@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPackage name="%ModName%">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
+
+  <Item file="%ModDir%/Content/items.xml" />
+  <Item file="%ModDir%/Content/relicbag.xml" />
+  <Particles file="%ModDir%/Content/ParticlePrefabs.xml" />
+  <Text file="%ModDir%/Content/Text/English.xml" />
+  <Text file="%ModDir%/Content/Text/SimplifiedChinese.xml" />
 </ContentPackage>
