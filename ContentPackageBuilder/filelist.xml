@@ -1,7 +1,6 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<ContentPackage name="%ModName%">
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPackage name="%ModName%" modversion="2.0.0" steamworkshopid="3840821129">
   <PluginInfo file="%ModDir%/PluginInfo.xml" />
-
   <Item file="%ModDir%/Content/items.xml" />
   <Item file="%ModDir%/Content/relicbag.xml" />
   <Particles file="%ModDir%/Content/ParticlePrefabs.xml" />

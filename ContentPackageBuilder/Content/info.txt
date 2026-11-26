@@ -1,0 +1,35 @@
+清除尸体按钮和传送遗物袋（C#）
+
+由AI辅助开发，个人负责编辑、审阅与调试，介意请勿使用
+目前的代码与内容已经按照官方插件系统（IBarotraumaPlugin）重新组织，不再依赖 Lua For Barotrauma，直接由游戏原生插件加载器载入编译好的 .dll
+
+须知：Mod中使用".dll"是存在风险的，这一点在游戏界面中也会提醒
+外部审阅代码可以访问Github：https://github.com/chunhaqiushif/DespawnButtonandTransportDuffelBag
+游戏内审阅请在提示的位置展开Mod并点击反编译选项来查看代码
+
+除“清除尸体按钮”让尸体消失的功能外，补充了两个功能：
+1. 根据生成遗物袋时内部的ID卡的阵营情况，让同阵营、中立、敌军的遗物袋显示不同颜色的灯光（绿/黄/红）
+2. 如果生成后的10秒没有对其进行任何操作，则会在计时结束后传送至主潜艇的货物生成点
+3. 怪物死亡不会生成遗物袋，但是通过“清除尸体按钮”使尸体消失的情况下会生成一个遗物袋
+
+原Mod: Despawn Button [3222992798]
+https://steamcommunity.com/sharedfiles/filedetails/?id=3222992798
+
+----------------------------------------------
+
+Despawn Button and Transport Duffel Bag (C#)
+
+Developed with AI assistance; editing, review and debugging are handled by me. Please do not use this mod if that bothers you.
+The code and content have been reorganized around the official plugin system (IBarotraumaPlugin). It no longer depends on Lua For Barotrauma; the compiled ".dll" is loaded directly by the game's native plugin loader.
+
+Please note: using .dll files in a mod carries risks, and the game warns about this in its own UI.
+To review the code externally, visit GitHub: https://github.com/chunhaqiushif/DespawnButtonandTransportDuffelBag
+To review it in-game, expand the mod at the prompt and click the decompile option to view the code.
+
+In addition to the "Despawn Button" that removes corpses, the following features have been added:
+1. Faction-based Lighting: Duffel bags will emit different colored lights based on the faction of the ID card inside when generated (Green for allies, Yellow for neutrals, Red for enemies).
+2. Auto-Teleport: If no interaction occurs within 10 seconds after spawning, the duffel bag will automatically teleport to the main submarine's cargo spawnpoint once the timer ends.
+3. Monster Corpse Handling: Monsters will not spawn duffel bags upon death. However, removing their corpses via the "Despawn Button" will generate a duffel bag.
+
+Origin mod: Despawn Button [3222992798]
+https://steamcommunity.com/sharedfiles/filedetails/?id=3222992798
