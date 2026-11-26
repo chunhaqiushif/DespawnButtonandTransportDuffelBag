@@ -1,4 +1,4 @@
-# Despawn Button and Transport Duffel Bag (C#)
+# Despawn Button and Transport Duffel Bag (C# & 官方插件版)
 
 《潜渊症 Barotrauma》模组「清除尸体按钮和传送遗物袋」的官方插件系统（IBarotraumaPlugin）实现
 
