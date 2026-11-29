@@ -6,6 +6,19 @@ using Microsoft.Xna.Framework;
 
 namespace DespawnButtonTransportDuffelBag;
 
+/// <summary>遗物袋的阵营归类，用于灯色与传送规则。</summary>
+internal enum BagFaction
+{
+    /// <summary>袋内是己方潜艇阵营的 ID 卡。</summary>
+    Friendly,
+
+    /// <summary>袋内是中立 NPC 的 ID 卡。</summary>
+    Neutral,
+
+    /// <summary>敌方 ID 卡，或没有可判定的 ID 卡。</summary>
+    Hostile,
+}
+
 /// <summary>一个遗物袋的阵营归类结果。</summary>
 internal readonly struct BagClassification
 {
@@ -20,6 +33,11 @@ internal readonly struct BagClassification
 
     /// <summary>袋内是否有己方潜艇阵营的 ID 卡。</summary>
     public bool OwnSub { get; }
+
+    /// <summary>三分类结果：己方 &gt; 中立 NPC &gt; 敌方（含无卡）。</summary>
+    public BagFaction Faction => OwnSub
+        ? BagFaction.Friendly
+        : Team == CharacterTeamType.FriendlyNPC ? BagFaction.Neutral : BagFaction.Hostile;
 }
 
 internal sealed class BagAppearance

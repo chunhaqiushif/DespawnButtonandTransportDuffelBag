@@ -50,7 +50,7 @@ internal sealed class RelicBagService
     // ---------------------------------------------------------------------
     // 登记
     // ---------------------------------------------------------------------
-    /// <summary>原版 Despawn 生成的容器回调到这里：先定性外观，再决定是否登记传送。</summary>
+    /// <summary>原版 Despawn 生成的容器回调到这里：先定性外观，再清除偷窃标记，最后决定是否登记传送。</summary>
     public void RegisterBag(Item? bag) => Plugin.SafeRun("Registering duffel bag", () =>
     {
         if (bag == null || bag.Removed) return;
@@ -58,7 +58,10 @@ internal sealed class RelicBagService
         BagClassification classification = BagAppearance.Classify(bag);
         plugin.Appearance.Apply(bag, classification);
 
-        if (!TeleportPolicy.ShouldTeleport(bag, classification)) return;
+        // 先归类再清标记：ID 卡本身也可能带偷窃标记，提前处理不影响阵营判断，但保持顺序更直观
+        StolenMarkCleaner.ClearIn(bag, plugin.Settings);
+
+        if (!TeleportPolicy.ShouldTeleport(classification, plugin.Settings)) return;
 
         pending.Add(new PendingBag
         {
@@ -75,7 +78,12 @@ internal sealed class RelicBagService
 
     private void TickCore()
     {
-        if (!Plugin.IsAuthority()) return;
+        if (!Plugin.IsAuthority())
+        {
+            // 纯客户端只负责偷窃标记的本地显示同步，传送计时一律由服务端驱动
+            StolenMarkCleaner.SweepLocal(plugin.Settings);
+            return;
+        }
 
         double now = Timing.TotalTimeUnpaused;
 

@@ -3,4 +3,12 @@
   <label.duffelbagsignal>Delete All</label.duffelbagsignal>
   <label.duffelbagsignal2>Delete Bag</label.duffelbagsignal2>
   <entityname.despawnbutton>Despawn Button</entityname.despawnbutton>
+  <relicbagsetting.teleport.friendly>Teleport friendly duffel bags</relicbagsetting.teleport.friendly>
+  <relicbagsetting.teleport.friendly.tooltip>Duffel bags holding an ID card of your own submarine's team. Light is green.</relicbagsetting.teleport.friendly.tooltip>
+  <relicbagsetting.teleport.neutral>Teleport neutral duffel bags</relicbagsetting.teleport.neutral>
+  <relicbagsetting.teleport.neutral.tooltip>Duffel bags holding a neutral NPC's ID card. Light is yellow.</relicbagsetting.teleport.neutral.tooltip>
+  <relicbagsetting.teleport.hostile>Teleport hostile duffel bags</relicbagsetting.teleport.hostile>
+  <relicbagsetting.teleport.hostile.tooltip>Duffel bags holding an enemy ID card, or no ID card at all. Light is red.</relicbagsetting.teleport.hostile.tooltip>
+  <relicbagsetting.clearstolenmarks>Clear stolen marks on duffel bag items</relicbagsetting.clearstolenmarks>
+  <relicbagsetting.clearstolenmarks.tooltip>When a duffel bag is created, remove the stolen flag from the items inside it (items taken from non-player outposts or submarines, including gear of neutral NPCs). The items themselves are kept.</relicbagsetting.clearstolenmarks.tooltip>
 </infotexts>

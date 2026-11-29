@@ -26,6 +26,7 @@ public partial class Plugin : IBarotraumaPlugin
     public static Harmony? HarmonyInstance { get; private set; }
 
     internal GameApiBridge Api { get; private set; } = null!;
+    internal ModSettings Settings { get; private set; } = null!;
     internal DespawnService Despawn { get; private set; } = null!;
     internal RelicBagService RelicBags { get; private set; } = null!;
     internal BagAppearance Appearance { get; private set; } = null!;
@@ -39,6 +40,9 @@ public partial class Plugin : IBarotraumaPlugin
 
         Api = new GameApiBridge();
         Api.ReportMissing();
+
+        Settings = new ModSettings(PluginServiceProvider.GetService<ISettingsService>());
+        Settings.Register();
 
         Appearance = new BagAppearance();
         RelicBags = new RelicBagService(this);
@@ -63,6 +67,7 @@ public partial class Plugin : IBarotraumaPlugin
     {
         RelicBags?.Clear();
         Capture.Reset();
+        Settings?.Dispose();
         HarmonyInstance?.UnpatchSelf();
         Instance = null;
         errorCount = 0;
