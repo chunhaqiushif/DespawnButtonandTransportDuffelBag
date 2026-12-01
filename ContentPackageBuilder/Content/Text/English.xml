@@ -3,6 +3,8 @@
   <label.duffelbagsignal>Delete All</label.duffelbagsignal>
   <label.duffelbagsignal2>Delete Bag</label.duffelbagsignal2>
   <entityname.despawnbutton>Despawn Button</entityname.despawnbutton>
+  <relicbagsetting.title>Duffel bag settings</relicbagsetting.title>
+  <relicbagsetting.readonly>Only players with the "Manage settings" permission can change these options.</relicbagsetting.readonly>
   <relicbagsetting.teleport.friendly>Teleport friendly duffel bags</relicbagsetting.teleport.friendly>
   <relicbagsetting.teleport.friendly.tooltip>Duffel bags holding an ID card of your own submarine's team. Light is green.</relicbagsetting.teleport.friendly.tooltip>
   <relicbagsetting.teleport.neutral>Teleport neutral duffel bags</relicbagsetting.teleport.neutral>

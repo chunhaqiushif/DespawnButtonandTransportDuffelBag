@@ -1,9 +1,10 @@
-﻿// MOD 设置：三类遗物袋是否传送 + 生成时是否清除偷窃物品
+﻿// MOD 设置：三类遗物袋是否传送 + 生成时是否清除偷窃标记
 //
 // 同步策略统一为 ServerAuthority：
 //   单机 / 主机（无远端客户端）本地即可修改；
 //   专用服务器上只允许持有 ManageSettings 权限的客户端修改，服务端校验后把值下发给所有玩家；
 //   服务端加载时读档、变更时写档，保证重开服务器设置不丢。
+// 界面不自带（ShowInUI = false），由客户端 PluginSettingsUI 通过 ISettingsService.OverrideUI 绘制。
 using System;
 using System.Collections.Generic;
 using Barotrauma;
@@ -15,10 +16,10 @@ namespace DespawnButtonTransportDuffelBag;
 
 internal sealed class ModSettings
 {
-    private static readonly Identifier TeleportFriendlyId = "relicbag.teleport.friendly".ToIdentifier();
-    private static readonly Identifier TeleportNeutralId = "relicbag.teleport.neutral".ToIdentifier();
-    private static readonly Identifier TeleportHostileId = "relicbag.teleport.hostile".ToIdentifier();
-    private static readonly Identifier ClearStolenMarksId = "relicbag.clearstolenmarks".ToIdentifier();
+    internal static readonly Identifier TeleportFriendlyId = "relicbag.teleport.friendly".ToIdentifier();
+    internal static readonly Identifier TeleportNeutralId = "relicbag.teleport.neutral".ToIdentifier();
+    internal static readonly Identifier TeleportHostileId = "relicbag.teleport.hostile".ToIdentifier();
+    internal static readonly Identifier ClearStolenMarksId = "relicbag.clearstolenmarks".ToIdentifier();
 
     private const bool DefaultTeleportFriendly = true;
     private const bool DefaultTeleportNeutral = false;
@@ -29,6 +30,9 @@ internal sealed class ModSettings
     private readonly Dictionary<Identifier, BooleanSetting> registered = new Dictionary<Identifier, BooleanSetting>();
 
     public ModSettings(ISettingsService? service) => this.service = service;
+
+    /// <summary>设置服务；客户端据此接管设置页界面。</summary>
+    internal ISettingsService? Service => service;
 
     /// <summary>友方遗物袋（袋内是己方潜艇阵营 ID 卡）是否传送。</summary>
     public bool TeleportFriendly => Read(TeleportFriendlyId, DefaultTeleportFriendly);
@@ -53,41 +57,34 @@ internal sealed class ModSettings
 
         Plugin.SafeRun("Registering duffel bag settings", () =>
         {
+            // label 用 identifier 占位：界面由 OverrideUI 自绘，且此处早于内容包文本加载
             Add(new PersistedBooleanSetting(TeleportFriendlyId, DefaultTeleportFriendly,
-                TextManager.Get("relicbagsetting.teleport.friendly"), SaveIfAuthority)
-            {
-                ToolTip = TextManager.Get("relicbagsetting.teleport.friendly.tooltip"),
-            });
+                TeleportFriendlyId.ToString(), SaveIfAuthority));
 
             Add(new PersistedBooleanSetting(TeleportNeutralId, DefaultTeleportNeutral,
-                TextManager.Get("relicbagsetting.teleport.neutral"), SaveIfAuthority)
-            {
-                ToolTip = TextManager.Get("relicbagsetting.teleport.neutral.tooltip"),
-            });
+                TeleportNeutralId.ToString(), SaveIfAuthority));
 
             Add(new PersistedBooleanSetting(TeleportHostileId, DefaultTeleportHostile,
-                TextManager.Get("relicbagsetting.teleport.hostile"), SaveIfAuthority)
-            {
-                ToolTip = TextManager.Get("relicbagsetting.teleport.hostile.tooltip"),
-            });
+                TeleportHostileId.ToString(), SaveIfAuthority));
 
             Add(new PersistedBooleanSetting(ClearStolenMarksId, DefaultClearStolenMarks,
-                TextManager.Get("relicbagsetting.clearstolenmarks"), SaveIfAuthority)
-            {
-                ToolTip = TextManager.Get("relicbagsetting.clearstolenmarks.tooltip"),
-            });
+                ClearStolenMarksId.ToString(), SaveIfAuthority));
 
             // 游戏不会自动读档，注册完必须自己 Load
             service.Load();
         });
     }
 
+    /// <summary>按标识取已注册的设置项，供设置界面绑定。</summary>
+    internal BooleanSetting? Find(Identifier identifier)
+        => registered.TryGetValue(identifier, out BooleanSetting? setting) ? setting : null;
+
     private void Add(BooleanSetting setting)
     {
         // 服务端权威：客户端侧只有拿到 ManageSettings 权限才允许改，其余只读
         setting.SyncMode = SettingSyncMode.ServerAuthority;
         setting.IsAllowedToSet = IsAllowedToSet;
-        setting.ShowInUI = true;
+        setting.ShowInUI = false;
 
         service!.RegisterSetting(setting);
         registered[setting.Identifier] = setting;

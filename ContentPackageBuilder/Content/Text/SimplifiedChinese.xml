@@ -3,6 +3,8 @@
   <label.duffelbagsignal>删除所有</label.duffelbagsignal>
   <label.duffelbagsignal2>删除袋子</label.duffelbagsignal2>
   <entityname.despawnbutton>清除尸体按钮</entityname.despawnbutton>
+  <relicbagsetting.title>遗物袋设置</relicbagsetting.title>
+  <relicbagsetting.readonly>只有拥有“管理设置”权限的玩家可以修改这些选项。</relicbagsetting.readonly>
   <relicbagsetting.teleport.friendly>友方遗物袋可传送</relicbagsetting.teleport.friendly>
   <relicbagsetting.teleport.friendly.tooltip>袋内是己方潜艇阵营 ID 卡的遗物袋（绿灯）。</relicbagsetting.teleport.friendly.tooltip>
   <relicbagsetting.teleport.neutral>中立遗物袋可传送</relicbagsetting.teleport.neutral>
